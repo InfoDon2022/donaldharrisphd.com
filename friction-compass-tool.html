@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the Friction Compass | Donald Harris, Ph.D.</title>
+<meta name="description" content="Submit a mental health app for a Friction Compass read: a structured inhibitor/enabler assessment and calibrated abandonment-risk prediction.">
+<link rel="canonical" href="https://donaldharrisphd.com/friction-compass-tool.html">
+
+<meta property="og:url" content="https://donaldharrisphd.com/friction-compass-tool.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try the Friction Compass | Donald Harris, Ph.D.">
+<meta property="og:description" content="Submit a mental health app for a structured friction/enabler read and abandonment-risk prediction.">
+<meta property="og:image" content="https://donaldharrisphd.com/assets/img/facilitation-tn.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<style>
+  /* A handful of additions specific to this page's result display -- everything
+     else (colors, type, .quadrant/.card/.tag/.stat-strip/.callout) is the site's
+     existing design system in site.css, untouched. */
+  .fc-upload { border: 1px dashed var(--line); border-radius: var(--r-md); padding: 1.25rem; }
+  .fc-upload input { width: 100%; }
+  .fc-upload__hint { font-size: var(--fs-xs); color: var(--text-faint); margin-top: 0.5rem; }
+
+  #fc-result { display: none; }
+  #fc-result.is-visible { display: block; }
+
+  .quadrant__cell { opacity: 0.4; transition: opacity 0.2s var(--ease); }
+  .quadrant__cell.is-active { opacity: 1; box-shadow: inset 0 0 0 1px var(--accent-hi); }
+
+  .fc-bar-track { position: relative; height: 6px; background: var(--line-dark); border-radius: 3px; margin: 0.6rem 0; }
+  .surface-paper .fc-bar-track, .surface-paper-2 .fc-bar-track { background: var(--paper-2); }
+  .fc-bar-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; background: var(--accent); }
+  .fc-bar-fill--warm { background: var(--warm); }
+  .fc-bar-mean {
+    position: absolute; top: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
+    background: var(--ink-2); border: 2px solid var(--on-dark-mute); transform: translateY(-50%);
+  }
+  .surface-paper .fc-bar-mean, .surface-paper-2 .fc-bar-mean { background: var(--paper); border-color: var(--text-mute); }
+  .fc-bar-range { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--text-faint); }
+  .surface-ink .fc-bar-range, .surface-ink-2 .fc-bar-range { color: var(--on-dark-faint); }
+
+  .fc-construct-row { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+  .fc-construct-row:first-child { border-top: 1px solid var(--line); }
+  .fc-construct-row__top { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9375rem; }
+  .fc-construct-row__foot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 0.35rem; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header site-header--over-dark">
+  <div class="site-header__inner">
+    <a class="wordmark" href="index.html">
+      <span class="wordmark__dot" aria-hidden="true"></span>
+      Donald Harris <span class="wordmark__suffix">Ph.D.</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="research.html">Research</a></li>
+        <li><a class="nav__link" href="projects.html">Projects</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn btn--light btn--sm" href="#submit">Try it</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="nav-drawer__list">
+    <li><a class="nav-drawer__link" href="index.html"><span class="nav-drawer__num">01</span> Home</a></li>
+    <li><a class="nav-drawer__link" href="about.html"><span class="nav-drawer__num">02</span> About</a></li>
+    <li><a class="nav-drawer__link" href="research.html"><span class="nav-drawer__num">03</span> Research</a></li>
+    <li><a class="nav-drawer__link" href="projects.html"><span class="nav-drawer__num">04</span> Projects</a></li>
+    <li><a class="nav-drawer__link" href="contact.html"><span class="nav-drawer__num">05</span> Contact</a></li>
+  </ul>
+  <div class="nav-drawer__foot">
+    <a href="https://www.linkedin.com/in/don-harris-ph-d-89a5246/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.strategraphllc.com" target="_blank" rel="noopener">Strategraph LLC</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero hero--page">
+    <div class="wrap-wide hero__inner">
+      <p class="eyebrow eyebrow--accent">Early access</p>
+      <h1 class="display hero__title">
+        <span class="reveal-line"><span>Get a read before</span></span>
+        <span class="reveal-line"><span>you recruit a single</span></span>
+        <span class="reveal-line"><span>real <em class="hl">user.</em></span></span>
+      </h1>
+      <p class="lede hero__lede">
+        Submit a mental health app, in any state, live, in testing, or still a
+        mockup, and get back a structured friction/enabler read and a calibrated
+        abandonment-risk prediction. Free while this is in early access. See
+        <a class="link" href="projects.html#friction-compass">how it works</a>
+        for the methodology behind it.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHAT TO SUBMIT -->
+  <section class="section section--tight surface-ink-2">
+    <div class="wrap">
+      <p class="rule-label">What counts as a submission</p>
+      <div class="grid grid--3">
+        <div class="card card--dark" data-reveal data-reveal-delay="1">
+          <p class="card__num">Minimum</p>
+          <h3 class="card__title">Description only</h3>
+          <p class="card__body">
+            A written description of the app: pricing, onboarding, notifications,
+            core features. No screenshots needed, this works even for an idea
+            that hasn't been designed yet. The report will say plainly which
+            scores are self-reported rather than verified.
+          </p>
+        </div>
+        <div class="card card--dark" data-reveal data-reveal-delay="2">
+          <p class="card__num">Better</p>
+          <h3 class="card__title">Description plus screens</h3>
+          <p class="card__body">
+            Add up to 8 screens, onboarding, paywall, notifications settings,
+            main navigation, whether they're from a live app, a TestFlight build,
+            or exported design frames. Screens are scored as verified evidence,
+            producing a higher-confidence report.
+          </p>
+        </div>
+        <div class="card card--dark" data-reveal data-reveal-delay="3">
+          <p class="card__num">Coming later</p>
+          <h3 class="card__title">Full consultation</h3>
+          <p class="card__body">
+            A deeper tier adding a screen-recorded walkthrough and a personal
+            review is planned but not yet open. If that's what you need now,
+            <a class="link" href="contact.html">get in touch directly</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMISSION FORM -->
+  <section class="section surface-paper" id="submit">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Submit an app</p>
+      <h2 class="h1">Tell it about your app.</h2>
+      <p class="lede mb-4">
+        Every submission is read fresh, nothing is shared across submitters, and
+        nothing you submit is used for anything beyond generating your report.
+      </p>
+
+      <form class="form" id="fc-form" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="fc-app-name">App name</label>
+            <input type="text" id="fc-app-name" name="app_name" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fc-app-stage">Stage</label>
+            <select id="fc-app-stage" name="app_stage" required>
+              <option value="published">Published, live in an app store</option>
+              <option value="wip">Work in progress, working build</option>
+              <option value="mockup">Mockup / concept, design frames only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fc-description">Describe the app</label>
+          <textarea id="fc-description" name="description" rows="8" placeholder="Pricing and paywall placement, onboarding flow, notification defaults, core features, anything that shapes how a new user experiences friction or value in the first sessions. The more specific, the better the read."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fc-screens">Screens (optional, up to 8 images)</label>
+          <div class="fc-upload">
+            <input type="file" id="fc-screens" name="screens" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+            <p class="fc-upload__hint">PNG, JPG, WEBP, or GIF. Up to 8 files, 4MB each.</p>
+          </div>
+        </div>
+
+        <div class="form-status" role="status" aria-live="polite"></div>
+
+        <div>
+          <button class="btn btn--accent" type="submit">Get my report</button>
+        </div>
+
+        <p class="form__note">
+          Limited to a few submissions per day while this is in early access, so
+          the tool stays free for everyone testing it.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="section surface-ink" id="fc-result">
+    <div class="wrap" id="fc-result-inner"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta" data-reveal>
+      <div>
+        <p class="eyebrow">Build something</p>
+        <h2 class="display">Have an app<br>people <em class="hl">keep leaving?</em></h2>
+      </div>
+      <div>
+        <p class="lede">
+          If you're building or funding a behavioral health product and the
+          retention numbers aren't telling you what you need to know, that's the
+          conversation I most like having.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--light" href="contact.html">Start a conversation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="wordmark" href="index.html" style="color: var(--paper);">
+          <span class="wordmark__dot" aria-hidden="true"></span>
+          Donald Harris <span class="wordmark__suffix">Ph.D.</span>
+        </a>
+        <p class="footer-bio mt-3">
+          Researcher and consultant working at the intersection of
+          human-computer interaction, digital mental health, and community
+          crisis systems.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/don-harris-ph-d-89a5246/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.strategraphllc.com" target="_blank" rel="noopener">Strategraph LLC</a></li>
+          <li><a href="https://scholarsarchive.library.albany.edu/etd/282" target="_blank" rel="noopener">Dissertation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:doneharris2014@gmail.com">doneharris2014@gmail.com</a></li>
+          <li><a href="contact.html">Speaking &amp; consulting</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>&copy; <span data-year>2026</span> Donald Harris. All rights reserved.</span>
+      <span>Albany, New York</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------------
+  // SET THIS after deploying the API (see DEPLOY-FRICTION-COMPASS-API.md).
+  // Example: 'https://friction-compass-api.onrender.com'
+  var API_BASE = 'https://friction-compass-api.onrender.com';
+  // ------------------------------------------------------------------------
+
+  var SAMPLE_MEANS = { CI_v1: 2.82, CE: 3.77, AB_persistence: 2.5 };
+
+  var QUADRANT_CELLS = [
+    ['Satisfied Persister', 'good', 'Low friction, high engagement, predicted to stay and be satisfied.'],
+    ['Satisfied Abandoner', 'neutral', 'Low friction but predicted to leave anyway, quiet dissatisfaction or a genuine “graduation.”'],
+    ['Friction-Tolerant Persister', 'neutral', 'Real friction, but the app’s value outweighs it. Predicted to stay despite the barriers.'],
+    ['Frustrated Abandoner', 'warn', 'High friction actively driving people away, the highest-risk profile.']
+  ];
+
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function quadrantIndex(result) {
+    if (result.quadrant_suppressed) return -1;
+    var q = result.quadrant || '';
+    if (q.indexOf('Satisfied Persister') === 0) return 0;
+    if (q.indexOf('Satisfied Abandoner') === 0) return 1;
+    if (q.indexOf('Friction-Tolerant Persister') === 0) return 2;
+    if (q.indexOf('Frustrated Abandoner') === 0) return 3;
+    return -1;
+  }
+
+  function bar(score, mean, warm) {
+    var pct = Math.max(0, Math.min(1, (score - 1) / 4)) * 100;
+    var meanPct = Math.max(0, Math.min(1, (mean - 1) / 4)) * 100;
+    return '<div class="fc-bar-track"><div class="fc-bar-fill' + (warm ? ' fc-bar-fill--warm' : '') +
+      '" style="width:' + pct.toFixed(1) + '%"></div>' +
+      '<div class="fc-bar-mean" style="left:' + meanPct.toFixed(1) + '%" title="Survey sample average: ' + mean.toFixed(2) + '"></div></div>';
+  }
+
+  function constructRows(scores, confidence, keys, warm) {
+    return keys.map(function (k) {
+      var score = scores[k], conf = confidence[k] || 'unassessable';
+      var tagClass = conf === 'verified' ? 'tag tag--solid' : conf === 'self-reported' ? 'tag tag--accent' : 'tag';
+      var label = conf.charAt(0).toUpperCase() + conf.slice(1);
+      return '<div class="fc-construct-row">' +
+        '<div class="fc-construct-row__top"><span>' + k + '</span><span class="mono">' + score + ' / 5</span></div>' +
+        bar(score, 3, warm) +
+        '<div class="fc-construct-row__foot"><span class="' + tagClass + '">' + label + '</span></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderResult(result) {
+    var active = quadrantIndex(result);
+    var quadrantHtml;
+    if (active === -1) {
+      quadrantHtml = '<div class="callout callout--warn">' + result.quadrant + '</div>';
+    } else {
+      quadrantHtml = '<div class="quadrant">' + QUADRANT_CELLS.map(function (c, i) {
+        var flagClass = i === active ? 'quadrant__flag quadrant__flag--' + c[1] : 'quadrant__flag';
+        return '<div class="quadrant__cell' + (i === active ? ' is-active' : '') + '">' +
+          '<span class="' + flagClass + '">' + c[0].toUpperCase() + '</span>' +
+          '<h4>' + c[0] + '</h4><p>' + c[2] + '</p></div>';
+      }).join('') + '</div>';
+    }
+
+    var warnings = (result.review_divergence_warnings || []).map(function (w) {
+      return '<div class="callout callout--warn">' + w + '</div>';
+    }).join('');
+
+    var inhibitorKeys = Object.keys(result.inhibitor_scores || {});
+    var enablerKeys = Object.keys(result.enabler_scores || {});
+
+    var html =
+      '<p class="eyebrow eyebrow--accent">Your report</p>' +
+      '<h2 class="h1">' + result.app_name + '</h2>' +
+      '<p class="lede mb-4">' + (result.product_shape || '').replace(/_/g, ' ') + ' &middot; ' + result.app_stage +
+      ' &middot; overall confidence: ' + result.overall_confidence + '</p>' +
+
+      '<p class="rule-label">Abandonment quadrant</p>' + quadrantHtml +
+
+      '<div class="stat-strip mt-5">' +
+        '<div class="stat"><span class="stat__value">' + result.CI_v1.toFixed(2) + '</span><span class="stat__label">Inhibitor composite</span>' + bar(result.CI_v1, SAMPLE_MEANS.CI_v1, true) + '</div>' +
+        '<div class="stat"><span class="stat__value">' + result.CE.toFixed(2) + '</span><span class="stat__label">Enabler composite</span>' + bar(result.CE, SAMPLE_MEANS.CE, false) + '</div>' +
+        '<div class="stat"><span class="stat__value">' + result.predicted_persistence.toFixed(2) + '</span><span class="stat__label">Predicted persistence</span>' + bar(result.predicted_persistence, SAMPLE_MEANS.AB_persistence, false) + '</div>' +
+      '</div>' +
+
+      '<p class="rule-label mt-6">Inhibitors, friction points</p>' +
+      constructRows(result.inhibitor_scores, result.inhibitor_confidence, inhibitorKeys, true) +
+      warnings +
+
+      '<p class="rule-label mt-6">Enablers, what’s working</p>' +
+      constructRows(result.enabler_scores, result.enabler_confidence, enablerKeys, false) +
+
+      (result.notes ? '<p class="rule-label mt-6">Notes</p><p class="lede">' + result.notes + '</p>' : '') +
+
+      '<p class="mt-6 faint" style="font-family:var(--font-mono);font-size:var(--fs-xs)">Simulated read, not a substitute for real user testing. Completeness ' + result.completeness_score.toFixed(2) + '.</p>';
+
+    var container = document.getElementById('fc-result-inner');
+    container.innerHTML = html;
+    document.getElementById('fc-result').classList.add('is-visible');
+    document.getElementById('fc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function init() {
+    var form = document.getElementById('fc-form');
+    if (!form) return;
+    var status = form.querySelector('.form-status');
+    var submitBtn = form.querySelector('[type="submit"]');
+
+    function say(msg, kind) {
+      if (!status) return;
+      status.textContent = msg;
+      status.className = 'form-status is-visible form-status--' + kind;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (/REPLACE-WITH-YOUR-API-URL/.test(API_BASE)) {
+        say('The tool isn’t connected to its backend yet.', 'err');
+        return;
+      }
+
+      var hp = form.querySelector('input[name="website"]');
+      if (hp && hp.value) { say('Thank you.', 'ok'); form.reset(); return; }
+
+      var fd = new FormData();
+      fd.append('app_name', form.querySelector('#fc-app-name').value);
+      fd.append('app_stage', form.querySelector('#fc-app-stage').value);
+      fd.append('description', form.querySelector('#fc-description').value);
+      fd.append('website', '');
+      var files = form.querySelector('#fc-screens').files;
+      for (var i = 0; i < files.length; i++) fd.append('screens', files[i]);
+
+      submitBtn.disabled = true;
+      say('Reading your app, this takes a few seconds…', 'busy');
+
+      fetch(API_BASE + '/classify', { method: 'POST', body: fd })
+        .then(function (res) {
+          if (!res.ok) return res.json().then(function (b) { throw new Error(b.detail || 'Request failed'); });
+          return res.json();
+        })
+        .then(function (result) {
+          submitBtn.disabled = false;
+          say('Done.', 'ok');
+          renderResult(result);
+        })
+        .catch(function (err) {
+          submitBtn.disabled = false;
+          say(err.message || 'Something went wrong. Please try again.', 'err');
+        });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
