@@ -54,6 +54,7 @@
         <li><a class="nav__link" href="about.html">About</a></li>
         <li><a class="nav__link" href="research.html">Research</a></li>
         <li><a class="nav__link" href="projects.html">Projects</a></li>
+        <li><a class="nav__link" href="friction-compass-tool.html">Try It</a></li>
         <li><a class="nav__link" href="contact.html">Contact</a></li>
       </ul>
       <a class="btn btn--light btn--sm" href="contact.html">Work with me</a>
@@ -73,7 +74,8 @@
     <li><a class="nav-drawer__link" href="about.html"><span class="nav-drawer__num">02</span> About</a></li>
     <li><a class="nav-drawer__link" href="research.html"><span class="nav-drawer__num">03</span> Research</a></li>
     <li><a class="nav-drawer__link" href="projects.html"><span class="nav-drawer__num">04</span> Projects</a></li>
-    <li><a class="nav-drawer__link" href="contact.html"><span class="nav-drawer__num">05</span> Contact</a></li>
+    <li><a class="nav-drawer__link" href="friction-compass-tool.html"><span class="nav-drawer__num">05</span> Try It</a></li>
+    <li><a class="nav-drawer__link" href="contact.html"><span class="nav-drawer__num">06</span> Contact</a></li>
   </ul>
   <div class="nav-drawer__foot">
     <a href="https://www.linkedin.com/in/don-harris-ph-d-89a5246/" target="_blank" rel="noopener">LinkedIn</a>
@@ -135,27 +137,26 @@
   <!-- STATEMENT =========================================================== -->
   <section class="section surface-ink">
     <div class="wrap">
-      <div class="section-head--split" data-reveal>
-        <div>
-          <p class="eyebrow">The problem I work on</p>
-          <h2 class="display">
-            Most digital health tools<br>don't fail at download.<br>They fail at <em class="hl">week three.</em>
-          </h2>
-        </div>
-        <div>
-          <p class="lede">
-            Adoption is the easy part. The hard part is what happens after, when the friction accumulates, the value stops being obvious, and
-            the person quietly stops opening the app.
-          </p>
-          <p class="lede mt-3">
-            I analyzed 170,127 user reviews and surveyed 314 young
-            adults to find out what actually drives that exit. The answer turned
-            out to be more useful than "the app wasn't good enough."
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--light" href="research.html">See the research</a>
-            <a class="btn btn--outline-light" href="projects.html">See what I'm building</a>
-          </div>
+      <div data-reveal>
+        <p class="eyebrow">The problem I work on</p>
+        <h2 class="display" style="max-width:none;">
+          Most digital health tools don't fail at download. They fail at <em class="hl">week three.</em>
+        </h2>
+      </div>
+
+      <div class="mt-6" data-reveal data-reveal-delay="1" style="max-width:56ch; margin-left:auto;">
+        <p class="lede">
+          Adoption is the easy part. The hard part is what happens after, when the friction accumulates, the value stops being obvious, and
+          the person quietly stops opening the app.
+        </p>
+        <p class="lede mt-3">
+          I analyzed 170,127 user reviews and surveyed 314 young
+          adults to find out what actually drives that exit. The answer turned
+          out to be more useful than "the app wasn't good enough."
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--light" href="research.html">See the research</a>
+          <a class="btn btn--outline-light" href="projects.html">See what I'm building</a>
         </div>
       </div>
     </div>
@@ -209,13 +210,12 @@
           <h3 class="card__title">Systems mapping &amp; facilitation</h3>
           <p class="card__body">
             Getting the whole system in one room and making it legible. Systems
-            Resource Mapping, suicide mortality review, learning collaboratives,
+            Resource Mapping, learning collaboratives,
             stakeholder network mapping, and multi-agency technical assistance,
             work I've delivered for states, counties and federal partners.
           </p>
           <ul class="tags card__foot">
             <li class="tag">Systems Resource Mapping</li>
-            <li class="tag">Mortality review</li>
             <li class="tag">Coalition building</li>
           </ul>
         </article>
@@ -265,7 +265,29 @@
           </div>
         </div>
         <div class="feature__media">
-          <img src="assets/img/facilitation-tn.jpg" alt="A working session with data displayed on screen" loading="lazy">
+          <div class="fc-radar" role="img" aria-label="An animated radar-style dial with four glowing points, representing the four abandonment-trajectory quadrants the Friction Compass classifies apps into.">
+            <div class="fc-radar__dial">
+              <div class="fc-radar__tilt">
+                <div class="fc-radar__ring fc-radar__ring--1"></div>
+                <div class="fc-radar__ring fc-radar__ring--2"></div>
+                <div class="fc-radar__ring fc-radar__ring--3"></div>
+                <div class="fc-radar__axis-v"></div>
+                <div class="fc-radar__axis-h"></div>
+                <div class="fc-radar__sweep"></div>
+                <div class="fc-radar__blip fc-radar__blip--good"></div>
+                <div class="fc-radar__blip fc-radar__blip--neutral-1"></div>
+                <div class="fc-radar__blip fc-radar__blip--neutral-2"></div>
+                <div class="fc-radar__blip fc-radar__blip--warn"></div>
+                <div class="fc-radar__hub"></div>
+              </div>
+              <div class="fc-radar__labels" aria-hidden="true">
+                <span class="is-good" style="left:2%; top:8%;">Satisfied</span>
+                <span style="right:0%; top:8%;">Persists</span>
+                <span style="left:0%; bottom:4%;">Tolerant</span>
+                <span class="is-warn" style="right:2%; bottom:4%;">Frustrated</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -353,37 +375,6 @@
     </div>
   </section>
 
-  <!-- ABOUT TEASER ======================================================== -->
-  <section class="section surface-ink-2">
-    <div class="wrap">
-      <div class="split split--40-60 split--media-first">
-        <div class="split__media" data-reveal>
-          <div class="ratio ratio--3x4">
-            <img src="assets/img/portrait-studio.jpg" alt="Portrait of Donald Harris" loading="lazy">
-          </div>
-        </div>
-        <div data-reveal data-reveal-delay="1">
-          <p class="eyebrow">About</p>
-          <h2 class="h1">From the Marine Corps to a research lab.</h2>
-          <p class="lede">
-            I served four years in the United States Marine Corps, including a
-            deployment in support of Operation Iraqi Freedom. That's where I first
-            watched systems meant to support people fail the people inside them.
-          </p>
-          <p class="lede mt-3">
-            Two decades later I've built a career on the same question in a
-            different form: how do you design services, systems and software that
-            hold up under the conditions people actually live in? The answer has
-            taken me through an MBA, a Ph.D. in Information Science, and federal
-            technical assistance work.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--light" href="about.html">Read the full story</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </main>
 

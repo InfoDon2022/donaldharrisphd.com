@@ -251,6 +251,16 @@ h4 { font-size: var(--fs-h4); letter-spacing: -0.012em; }
   background: currentColor;
   opacity: 0.7;
   flex: none;
+  animation: eyebrow-pulse 4s ease-in-out infinite;
+}
+/* A restrained, sitewide echo of the Friction Compass radar motif -- the same
+   small "signal" idea (a pulsing line), applied to every eyebrow label rather
+   than a bespoke image on every page. Subtle enough to not compete with
+   content, consistent enough to feel like a deliberate thread through the
+   site rather than one isolated graphic. */
+@keyframes eyebrow-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow::before { animation: none; }
 }
 .eyebrow--plain::before { display: none; }
 .surface-ink .eyebrow, .surface-ink-2 .eyebrow { color: var(--on-dark-faint); }
@@ -637,6 +647,22 @@ body.nav-open { overflow: hidden; }
 
 .hero__scrim--soft {
   background: linear-gradient(180deg, rgba(10,11,13,0.90) 0%, rgba(10,11,13,0.72) 50%, rgba(10,11,13,0.94) 100%);
+}
+
+/* A stylistic duotone treatment for reusing a portrait as a wide hero
+   background -- distinguishes it from the same photo appearing elsewhere in
+   plain color (e.g. as a small headshot), so it doesn't read as a repeated
+   asset, and ties the hero visually to the site's accent color. */
+.hero__media--duotone img {
+  filter: grayscale(1) contrast(1.15) brightness(0.85);
+}
+.hero__media--duotone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, var(--accent) 0%, transparent 62%);
+  mix-blend-mode: color;
+  opacity: 0.65;
 }
 
 .hero__inner { position: relative; width: 100%; }
@@ -1143,6 +1169,101 @@ a.index-row:hover { padding-inline: 0.75rem; color: var(--accent); }
 .quadrant__flag--good { color: #4ADE80; }
 .quadrant__flag--warn { color: var(--warm); }
 .quadrant__flag--neutral { color: var(--accent-hi); }
+
+
+/* 13b. FRICTION COMPASS RADAR, a small self-drawn motif standing in for a
+   product screenshot. A radar/compass sweep ties directly to the product's
+   name and its four-quadrant taxonomy, rather than a generic stock photo or
+   an invented 3D render. Pure CSS, no image asset, no external dependency. */
+.fc-radar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(46,91,255,0.10), transparent 60%),
+    var(--ink-2);
+  overflow: hidden;
+}
+.fc-radar__dial {
+  position: relative;
+  width: min(72%, 300px);
+  aspect-ratio: 1;
+  perspective: 900px;
+}
+.fc-radar__tilt {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, var(--ink-3) 0%, var(--ink-2) 70%, var(--ink) 100%);
+  box-shadow: inset 0 0 0 1px var(--line-dark), 0 30px 60px rgba(0,0,0,0.45);
+  transform: rotateX(38deg);
+  transform-style: preserve-3d;
+  animation: fc-tilt-in 1s var(--ease) both;
+}
+.fc-radar__ring { position: absolute; border-radius: 50%; border: 1px solid var(--line-dark); }
+.fc-radar__ring--1 { inset: 14%; }
+.fc-radar__ring--2 { inset: 30%; }
+.fc-radar__ring--3 { inset: 46%; }
+.fc-radar__axis-v { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-dark); transform: translateX(-50%); }
+.fc-radar__axis-h { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--line-dark); transform: translateY(-50%); }
+.fc-radar__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: fc-sweep 5s linear infinite;
+}
+.fc-radar__sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgba(46,91,255,0.5) 0deg, rgba(46,91,255,0) 55deg, transparent 360deg);
+}
+.fc-radar__blip {
+  position: absolute;
+  width: 11px; height: 11px;
+  margin: -5.5px;
+  border-radius: 50%;
+  animation: fc-blip 5s ease-in-out infinite;
+}
+.fc-radar__blip--good { background: #4ADE80; box-shadow: 0 0 14px 3px rgba(74,222,128,0.5); left: 26%; top: 26%; }
+.fc-radar__blip--neutral-1 { background: var(--accent-hi); box-shadow: 0 0 14px 3px rgba(92,130,255,0.5); left: 74%; top: 26%; animation-delay: 0.35s; }
+.fc-radar__blip--neutral-2 { background: var(--accent-hi); box-shadow: 0 0 14px 3px rgba(92,130,255,0.5); left: 26%; top: 74%; animation-delay: 0.7s; }
+.fc-radar__blip--warn { background: var(--warm); box-shadow: 0 0 14px 3px rgba(255,106,61,0.5); left: 74%; top: 74%; animation-delay: 1.05s; }
+.fc-radar__hub {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 16px; height: 16px;
+  margin: -8px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--accent-hi), 0 0 20px 4px rgba(92,130,255,0.3);
+}
+.fc-radar__labels {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-dark-faint);
+  pointer-events: none;
+}
+.fc-radar__labels span { position: absolute; }
+.fc-radar__labels .is-good { color: var(--on-dark-mute); }
+.fc-radar__labels .is-warn { color: var(--warm); }
+
+@keyframes fc-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fc-blip { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes fc-tilt-in { from { opacity: 0; transform: rotateX(38deg) scale(0.92); } to { opacity: 1; transform: rotateX(38deg) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-radar__sweep, .fc-radar__blip, .fc-radar__tilt { animation: none; }
+}
 
 
 /* 14. ACCORDION ============================================================ */
