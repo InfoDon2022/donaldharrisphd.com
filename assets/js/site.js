@@ -11,6 +11,8 @@
      6. Accordion
      7. Marquee duplication
      8. Contact form (POSTs to FORM_ENDPOINT, falls back to mailto)
+    8a. Evidence library filter
+    8b. Booking embed (Calendly, with fallback)
      9. Current year stamp
     10. Smooth in-page anchors
 
@@ -42,7 +44,7 @@
      ---------------------------------------------------------------------- */
 
   var FORM_ENDPOINT  = '';   // optional, e.g. an Apps Script /exec URL
-  var FALLBACK_EMAIL = 'doneharris2014@gmail.com';
+  var FALLBACK_EMAIL = 'dharris@strategraphllc.com';
 
   function endpointReady() {
     return /^https?:\/\/.+/.test(FORM_ENDPOINT);
@@ -130,7 +132,7 @@
 
   function initActiveNav() {
     var path = window.location.pathname.split('/').pop() || 'index.html';
-    var links = document.querySelectorAll('.nav__link.nav-drawer__link');
+    var links = document.querySelectorAll('.nav__link, .nav-drawer__link');
     Array.prototype.forEach.call(links, function (a) {
       var href = (a.getAttribute('href') || '').split('#')[0];
       if (!href) return;
@@ -325,6 +327,96 @@
   }
 
 
+  /* 8a. EVIDENCE LIBRARY FILTER ------------------------------------------- */
+
+  /* Filters entries by theme. Entries carry space-separated data-tags, so an
+     entry can belong to several themes at once. No markup, no behavior. */
+
+  function initLibrary() {
+    var lib = document.querySelector('[data-lib]');
+    if (!lib) return;
+
+    var buttons = document.querySelectorAll('.filter[data-filter]');
+    var entries = lib.querySelectorAll('.entry');
+    var empty   = document.querySelector('[data-lib-empty]');
+    var total   = document.querySelector('[data-lib-total]');
+
+    if (total) total.textContent = entries.length;
+
+    // Label each filter with how many entries it holds, so a visitor can see
+    // where the depth is before clicking.
+    Array.prototype.forEach.call(buttons, function (b) {
+      var key = b.getAttribute('data-filter');
+      var n = key === 'all' ? entries.length : Array.prototype.filter.call(entries,
+        function (e) { return (e.getAttribute('data-tags') || '').split(/\s+/).indexOf(key) !== -1; }).length;
+      var c = document.createElement('span');
+      c.className = 'filter__count';
+      c.textContent = n;
+      b.appendChild(c);
+    });
+
+    function apply(key) {
+      var shown = 0;
+      Array.prototype.forEach.call(entries, function (e) {
+        var tags = (e.getAttribute('data-tags') || '').split(/\s+/);
+        var match = key === 'all' || tags.indexOf(key) !== -1;
+        e.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown !== 0;
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter') === key ? 'true' : 'false');
+      });
+    }
+
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
+    });
+  }
+
+
+  /* 8b. BOOKING EMBED (Calendly) ------------------------------------------ */
+
+  /* Loads Calendly's widget script only on pages that actually have an embed,
+     so no other page pays for it. If the script is blocked, fails, or the
+     handle is still the placeholder, the inline fallback link is revealed
+     instead of leaving the visitor staring at an empty box. */
+
+  function initBooking() {
+    var embeds = document.querySelectorAll('[data-booking-embed]');
+    if (!embeds.length) return;
+
+    var container = embeds[0].closest('.booking') || embeds[0].parentNode;
+    var fallback  = container.querySelector('.booking__fallback');
+
+    function showFallback() {
+      Array.prototype.forEach.call(embeds, function (el) { el.style.display = 'none'; });
+      if (fallback) fallback.hidden = false;
+    }
+
+    // Placeholder handle not yet swapped out, do not bother loading anything.
+    var url = embeds[0].getAttribute('data-url') || '';
+    if (url.indexOf('YOUR-CALENDLY-HANDLE') !== -1) { showFallback(); return; }
+
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://assets.calendly.com/assets/external/widget.css';
+    document.head.appendChild(css);
+
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onerror = showFallback;
+    document.head.appendChild(s);
+
+    // If the widget hasn't painted anything after a reasonable wait, assume a
+    // blocker ate it and give the visitor a working route instead.
+    setTimeout(function () {
+      if (!embeds[0].querySelector('iframe')) showFallback();
+    }, 6000);
+  }
+
+
   /* 9. CURRENT YEAR ------------------------------------------------------- */
 
   function initYear() {
@@ -362,6 +454,8 @@
     initAccordion();
     initMarquee();
     initForms();
+    initLibrary();
+    initBooking();
     initYear();
     initAnchors();
   }

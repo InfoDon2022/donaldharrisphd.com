@@ -3,6 +3,8 @@
   <url><loc>https://donaldharrisphd.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://donaldharrisphd.com/about.html</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://donaldharrisphd.com/research.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://donaldharrisphd.com/projects.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://donaldharrisphd.com/contact.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://donaldharrisphd.com/friction-audit.html</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://donaldharrisphd.com/friction-compass-tool.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://donaldharrisphd.com/evidence.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>
